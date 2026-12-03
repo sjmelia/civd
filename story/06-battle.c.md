@@ -27,7 +27,7 @@ That path does not run the later difficulty adjustments, treaty check or
 random combat decision. Reading the full function keeps the estimate separate
 from the result of an actual attack.
 
-{{#include src/BATTLE.C | "attacker_type_j = armydata[attacker_civ_b][attacker_unit_m].type;"}}
+{{#include src/BATTLE.C | "attacker_type_j = armydata[attacker_civ][attacker_unit].type;"}}
 
 ## Decision and animation
 
@@ -44,7 +44,7 @@ The result is chosen before the animation block. Visibility and display state
 decide whether the game centres the map, plays sound and draws the moving unit
 and combat frames.
 
-{{#include src/BATTLE.C | "if (attacker_civ_b != 0) {"}}
+{{#include src/BATTLE.C | "if (attacker_civ != 0) {"}}
 
 ## Applying the result
 
@@ -57,7 +57,7 @@ outside a city or fortress. Other branches remove one defender and perform
 city-related updates. The losing attacker is removed on the defeat path. A
 further random choice can give the surviving unit veteran status.
 
-{{#include src/BATTLE.C | "treaties[attacker_civ_b][defender_civ_e] |= 0x20;"}}
+{{#include src/BATTLE.C | "treaties[attacker_civ][defender_civ] |= 0x20;"}}
 
 ## Stack links and treaty permission
 
